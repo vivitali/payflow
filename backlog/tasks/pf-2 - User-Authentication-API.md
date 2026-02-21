@@ -1,10 +1,10 @@
 ---
 id: PF-2
 title: User Authentication API
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-02-21 04:04'
-updated_date: '2026-02-21 04:09'
+updated_date: '2026-02-21 04:59'
 labels:
   - backend
   - auth
