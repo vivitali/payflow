@@ -34,7 +34,7 @@ Implement all authentication endpoints including registration, login, token refr
 - [ ] #4 POST /api/auth/logout — 204, refresh token deleted from Redis, idempotent
 - [ ] #5 GET /api/auth/verify?token= — sets email_verified=TRUE, single-use token, 400 on invalid
 - [ ] #6 authenticate middleware exported for use by protected routes
-- [x] #7 Build and lint pass with no errors
+- [ ] #7 Build and lint pass with no errors
 <!-- AC:END -->
 
 ## Final Summary
