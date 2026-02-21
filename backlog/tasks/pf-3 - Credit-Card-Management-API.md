@@ -1,10 +1,10 @@
 ---
 id: PF-3
 title: Credit Card Management API
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-02-21 04:04'
-updated_date: '2026-02-21 04:09'
+updated_date: '2026-02-21 05:09'
 labels:
   - backend
   - cards
