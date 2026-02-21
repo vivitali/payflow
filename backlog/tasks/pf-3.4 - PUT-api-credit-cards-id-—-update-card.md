@@ -1,10 +1,10 @@
 ---
 id: PF-3.4
 title: 'PUT /api/credit-cards/:id — update card'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-02-21 04:05'
-updated_date: '2026-02-21 04:09'
+updated_date: '2026-02-21 05:11'
 labels:
   - backend
   - cards
