@@ -1,10 +1,10 @@
 ---
 id: PF-3.1
 title: POST /api/credit-cards — create card
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-02-21 04:05'
-updated_date: '2026-02-21 04:09'
+updated_date: '2026-02-21 05:11'
 labels:
   - backend
   - cards
