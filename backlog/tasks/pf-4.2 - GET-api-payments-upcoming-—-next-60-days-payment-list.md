@@ -1,10 +1,10 @@
 ---
 id: PF-4.2
 title: GET /api/payments/upcoming — next 60 days payment list
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-02-21 04:06'
-updated_date: '2026-02-21 04:09'
+updated_date: '2026-02-21 05:16'
 labels:
   - backend
   - calendar
