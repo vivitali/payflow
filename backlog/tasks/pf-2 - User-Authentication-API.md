@@ -4,7 +4,7 @@ title: User Authentication API
 status: Done
 assignee: []
 created_date: '2026-02-21 04:04'
-updated_date: '2026-02-21 05:08'
+updated_date: '2026-02-21 05:30'
 labels:
   - backend
   - auth
@@ -34,7 +34,7 @@ Implement all authentication endpoints including registration, login, token refr
 - [ ] #4 POST /api/auth/logout — 204, refresh token deleted from Redis, idempotent
 - [ ] #5 GET /api/auth/verify?token= — sets email_verified=TRUE, single-use token, 400 on invalid
 - [ ] #6 authenticate middleware exported for use by protected routes
-- [ ] #7 Build and lint pass with no errors
+- [x] #7 Build and lint pass with no errors
 <!-- AC:END -->
 
 ## Final Summary
