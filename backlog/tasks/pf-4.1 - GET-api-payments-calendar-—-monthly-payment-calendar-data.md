@@ -1,10 +1,10 @@
 ---
 id: PF-4.1
 title: GET /api/payments/calendar — monthly payment calendar data
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-02-21 04:06'
-updated_date: '2026-02-21 04:09'
+updated_date: '2026-02-21 05:16'
 labels:
   - backend
   - calendar
