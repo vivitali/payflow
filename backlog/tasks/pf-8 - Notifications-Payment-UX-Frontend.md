@@ -4,6 +4,7 @@ title: Notifications & Payment UX (Frontend)
 status: To Do
 assignee: []
 created_date: '2026-02-21 04:04'
+updated_date: '2026-02-21 04:09'
 labels:
   - frontend
   - notifications
@@ -11,6 +12,7 @@ labels:
 milestone: m-1
 dependencies: []
 priority: high
+ordinal: 7000
 ---
 
 ## Description

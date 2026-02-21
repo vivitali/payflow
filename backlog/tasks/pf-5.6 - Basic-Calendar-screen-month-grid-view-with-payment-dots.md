@@ -4,6 +4,7 @@ title: Basic Calendar screen (month grid view with payment dots)
 status: To Do
 assignee: []
 created_date: '2026-02-21 04:06'
+updated_date: '2026-02-21 04:09'
 labels:
   - frontend
   - calendar
@@ -13,6 +14,7 @@ references:
   - elaboration/06-UX-UI-DESIGN-CONCEPT.md
 parent_task_id: PF-5
 priority: high
+ordinal: 32000
 ---
 
 ## Description

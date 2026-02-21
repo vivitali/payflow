@@ -4,12 +4,14 @@ title: Credit Card Management API
 status: To Do
 assignee: []
 created_date: '2026-02-21 04:04'
+updated_date: '2026-02-21 04:09'
 labels:
   - backend
   - cards
 milestone: m-0
 dependencies: []
 priority: high
+ordinal: 2000
 ---
 
 ## Description

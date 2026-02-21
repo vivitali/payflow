@@ -4,6 +4,7 @@ title: Global error handling middleware and rate limiting
 status: To Do
 assignee: []
 created_date: '2026-02-21 04:07'
+updated_date: '2026-02-21 04:09'
 labels:
   - backend
   - security
@@ -12,6 +13,7 @@ milestone: m-2
 dependencies: []
 parent_task_id: PF-9
 priority: medium
+ordinal: 48000
 ---
 
 ## Description

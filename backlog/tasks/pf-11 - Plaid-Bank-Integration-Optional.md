@@ -4,6 +4,7 @@ title: Plaid Bank Integration (Optional)
 status: To Do
 assignee: []
 created_date: '2026-02-21 04:04'
+updated_date: '2026-02-21 04:09'
 labels:
   - backend
   - frontend
@@ -12,6 +13,7 @@ labels:
 milestone: m-3
 dependencies: []
 priority: low
+ordinal: 10000
 ---
 
 ## Description

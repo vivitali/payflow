@@ -4,12 +4,14 @@ title: User Authentication API
 status: To Do
 assignee: []
 created_date: '2026-02-21 04:04'
+updated_date: '2026-02-21 04:09'
 labels:
   - backend
   - auth
 milestone: m-0
 dependencies: []
 priority: high
+ordinal: 1000
 ---
 
 ## Description

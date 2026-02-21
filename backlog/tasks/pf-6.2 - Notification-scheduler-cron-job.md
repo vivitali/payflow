@@ -4,6 +4,7 @@ title: Notification scheduler cron job
 status: To Do
 assignee: []
 created_date: '2026-02-21 04:06'
+updated_date: '2026-02-21 04:09'
 labels:
   - backend
   - notifications
@@ -14,6 +15,7 @@ references:
   - elaboration/04-FEATURE-SPECIFICATIONS.md
 parent_task_id: PF-6
 priority: high
+ordinal: 34000
 ---
 
 ## Description

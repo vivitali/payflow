@@ -4,12 +4,14 @@ title: React Native Project Setup
 status: To Do
 assignee: []
 created_date: '2026-02-21 04:04'
+updated_date: '2026-02-21 04:09'
 labels:
   - frontend
   - setup
 milestone: m-0
 dependencies: []
 priority: high
+ordinal: 4000
 ---
 
 ## Description

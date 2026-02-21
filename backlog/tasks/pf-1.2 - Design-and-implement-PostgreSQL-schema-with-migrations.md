@@ -4,6 +4,7 @@ title: Design and implement PostgreSQL schema with migrations
 status: To Do
 assignee: []
 created_date: '2026-02-21 04:05'
+updated_date: '2026-02-21 04:09'
 labels:
   - backend
   - database
@@ -13,6 +14,7 @@ references:
   - elaboration/02-TECHNICAL-ARCHITECTURE.md
 parent_task_id: PF-1
 priority: high
+ordinal: 13000
 ---
 
 ## Description

@@ -4,6 +4,7 @@ title: Initialize RN project with React Navigation (bottom tabs)
 status: To Do
 assignee: []
 created_date: '2026-02-21 04:06'
+updated_date: '2026-02-21 04:09'
 labels:
   - frontend
   - navigation
@@ -13,6 +14,7 @@ references:
   - elaboration/06-UX-UI-DESIGN-CONCEPT.md
 parent_task_id: PF-5
 priority: high
+ordinal: 27000
 ---
 
 ## Description

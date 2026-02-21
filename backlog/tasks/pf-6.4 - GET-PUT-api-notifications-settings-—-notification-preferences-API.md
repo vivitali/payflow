@@ -4,6 +4,7 @@ title: GET/PUT /api/notifications/settings — notification preferences API
 status: To Do
 assignee: []
 created_date: '2026-02-21 04:06'
+updated_date: '2026-02-21 04:09'
 labels:
   - backend
   - notifications
@@ -12,6 +13,7 @@ milestone: m-1
 dependencies: []
 parent_task_id: PF-6
 priority: high
+ordinal: 36000
 ---
 
 ## Description

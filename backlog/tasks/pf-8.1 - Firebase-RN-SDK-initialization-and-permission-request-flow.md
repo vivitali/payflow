@@ -4,6 +4,7 @@ title: Firebase RN SDK initialization and permission request flow
 status: To Do
 assignee: []
 created_date: '2026-02-21 04:07'
+updated_date: '2026-02-21 04:09'
 labels:
   - frontend
   - notifications
@@ -14,6 +15,7 @@ references:
   - elaboration/03-API-INTEGRATION-GUIDE.md
 parent_task_id: PF-8
 priority: high
+ordinal: 40000
 ---
 
 ## Description
