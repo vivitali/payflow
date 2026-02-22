@@ -1,9 +1,10 @@
 ---
 id: PF-13
 title: SSO Authentication (Google + Apple)
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-02-22 14:33'
+updated_date: '2026-02-22 14:37'
 labels:
   - epic
   - auth
@@ -33,3 +34,9 @@ Replace email/password auth (PF-2) entirely with Google and Apple Sign-In. JWT/r
 | ~~POST~~ | ~~login~~ | Removed |
 | ~~GET~~ | ~~verify~~ | Removed |
 <!-- SECTION:DESCRIPTION:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Complete SSO migration implemented. Backend: migration 011, new google-auth-library + apple-signin-auth packages, rewrote auth.service.ts/controller/routes, updated types and env config. Frontend: rewrote LoginScreen, deleted Register/EmailVerify screens, updated navigation, authService, package.json, app.json. Build and lint pass clean.
+<!-- SECTION:FINAL_SUMMARY:END -->
