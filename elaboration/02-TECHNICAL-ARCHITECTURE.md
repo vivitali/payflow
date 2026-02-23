@@ -508,7 +508,11 @@ plaid:item:{itemId}:data         # TTL: 6 hours
 
 ## 🚀 Deployment Architecture
 
-### Infrastructure (AWS)
+> **Note:** The architecture below describes the target production setup (Phase 3).
+> For MVP and growth-phase hosting options with cost comparisons, see the
+> **Technology Alternatives & Cost Comparison** section at the bottom of this document.
+
+### Infrastructure (AWS — Phase 3 Production)
 
 ```
 ┌─────────────────────────────────────────────────┐
@@ -630,7 +634,108 @@ S3_BUCKET=payflow-documents
 - Active user sessions
 - Plaid API success rate
 
+## 💡 Technology Alternatives & Cost Comparison
+
+### Authentication: Custom JWT vs. Managed Service
+
+**Current choice:** Custom JWT (implemented in `payflow-api`)
+
+| Option | Cost | Pros | Cons | Verdict |
+|--------|------|------|------|---------|
+| **Custom JWT** (current) | $0 | Full control, no vendor lock-in | Must build: refresh rotation, password reset, rate limiting, device sessions | Good for scale |
+| **Clerk** | Free ≤10k MAU, then ~$25/mo | Auth UI + social logins + device management out of the box | Vendor dependency | **Recommended for MVP** |
+| **Auth0** | Free ≤7,500 MAU, then ~$23/mo | Battle-tested, great docs | More complex than Clerk | Alternative |
+| **Supabase Auth** | Free tier, $25/mo (Pro) | Bundled with Postgres hosting | Ties you to Supabase infra | Only if using Supabase DB |
+
+**Decision:** Keep custom JWT for MVP since it is already implemented and avoids vendor lock-in. Revisit if auth features (social login, MFA) are added in Phase 2.
+
 ---
 
-*Last Updated: January 31, 2026*
-*Version: 1.0*
+### Redis: Self-Hosted vs. Serverless
+
+**Current choice:** Self-hosted Redis (docker-compose locally, ElastiCache in production)
+
+| Option | Cost (MVP) | Cost (1k users) | Pros | Cons |
+|--------|-----------|-----------------|------|------|
+| **ElastiCache cache.t4g.micro** | ~$12/mo | ~$25/mo | AWS-native, low latency | Always-on cost, needs VPC setup |
+| **Upstash** | Free ≤10k req/day, then $0.20/100k req | ~$2-8/mo | Serverless, pay-per-use, REST API | Slight latency vs same-region Redis |
+| **Railway Redis** | $0 (hobby), $5/mo (pro) | $5/mo | Simple, bundled with app hosting | Less control than ElastiCache |
+
+**Decision:** Use **Upstash** for MVP (near-free at low volume), migrate to ElastiCache when monthly active users exceed 5,000.
+
+---
+
+### Infrastructure Hosting: MVP vs. Production
+
+The original architecture specifies AWS ECS + RDS + ElastiCache which is correct for production scale but costs **$200-500+/month** before a single paying user exists.
+
+#### Phase 1 — MVP (0 → ~500 users) · Target: <$30/month
+
+| Service | Provider | Config | Monthly Cost |
+|---------|----------|--------|-------------|
+| API server | **Railway** or **Render** | 512MB RAM, shared CPU | $5-10 |
+| PostgreSQL | **Railway** or **Render** managed | 1GB storage | $5-10 |
+| Redis | **Upstash** | Serverless | $0-3 |
+| File storage | **Cloudflare R2** | 10GB, pay-per-use | ~$0-1 |
+| SSL / CDN | **Cloudflare** free tier | — | $0 |
+| **Total** | | | **~$10-24/month** |
+
+Railway and Render both support Docker deployments and managed Postgres. No VPC configuration needed. Deployments are triggered by git push.
+
+```
+MVP Deployment (Railway)
+┌─────────────────────────────────────┐
+│  Railway Project                    │
+│  ┌──────────┐  ┌──────────────────┐ │
+│  │ API      │  │ PostgreSQL       │ │
+│  │ (Docker) │  │ (managed)        │ │
+│  └──────────┘  └──────────────────┘ │
+└─────────────────────────────────────┘
+       +
+┌─────────────────────────────────────┐
+│  Upstash (Redis serverless)         │
+└─────────────────────────────────────┘
+```
+
+#### Phase 2 — Growth (500 → 5,000 users) · Target: $50-150/month
+
+| Service | Provider | Config | Monthly Cost |
+|---------|----------|--------|-------------|
+| API server | **Fly.io** or **Railway Pro** | 1GB RAM, 2 replicas | $20-40 |
+| PostgreSQL | **Neon** or **Railway** | 10GB, auto-scale | $19-30 |
+| Redis | **Upstash** or **Fly.io Redis** | — | $5-15 |
+| Storage | **Cloudflare R2** | 50GB | $1-3 |
+| **Total** | | | **~$45-88/month** |
+
+#### Phase 3 — Production (5,000+ users) · AWS stack
+
+Matches the original architecture document (ECS + RDS Multi-AZ + ElastiCache). Estimated $250-600/month depending on instance sizes.
+
+---
+
+### Monitoring: Paid vs. Free Tier
+
+| Tool | Free Tier | Paid | Recommendation |
+|------|-----------|------|---------------|
+| **Sentry** (errors) | 5k errors/mo | $26/mo | Use free tier through MVP |
+| **UptimeRobot** (uptime) | 50 monitors, 5min intervals | $7/mo | Free tier sufficient |
+| **Datadog / New Relic** | 1 host free | $20+/host/mo | Skip until Phase 2 |
+| **Railway built-in metrics** | Included | — | Sufficient for Phase 1 |
+
+---
+
+### Recommended Stack by Phase
+
+| Component | Phase 1 (MVP) | Phase 2 (Growth) | Phase 3 (Production) |
+|-----------|--------------|-----------------|---------------------|
+| **Hosting** | Railway / Render | Fly.io | AWS ECS |
+| **Database** | Railway Postgres | Neon / Railway | AWS RDS Multi-AZ |
+| **Cache** | Upstash | Upstash / Fly Redis | AWS ElastiCache |
+| **Storage** | Cloudflare R2 | Cloudflare R2 | AWS S3 |
+| **Auth** | Custom JWT | Custom JWT | Custom JWT |
+| **Monthly cost** | **~$15-25** | **~$50-90** | **~$250-600** |
+
+---
+
+*Last Updated: February 20, 2026*
+*Version: 1.1*

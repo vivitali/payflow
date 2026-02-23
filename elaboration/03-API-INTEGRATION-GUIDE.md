@@ -649,43 +649,132 @@ const plaidLimiter = rateLimit({
 app.use('/api/accounts', plaidLimiter);
 ```
 
-## 📊 Cost Estimation
+## 📊 Cost Estimation & Provider Comparison
 
-### Plaid Costs (1,000 Users)
-```
-Initial Connections:
-- 1,000 users × 3 accounts avg = 3,000 connections
-- 3,000 × $0.60 (Auth + Liabilities) = $1,800 one-time
+### Bank Connectivity: Plaid vs. Flinks
 
-Monthly Recurring:
-- 3,000 accounts × $0.30/month (Transactions) = $900/month
-- Total Year 1: $1,800 + ($900 × 12) = $12,600
+This is the single largest cost driver. Choosing correctly for Canadian banks matters significantly.
 
-Year 2+: $10,800/year
+| Factor | Plaid | Flinks |
+|--------|-------|--------|
+| **Canadian bank coverage** | TD, CIBC, Scotiabank, BMO, RBC, Tangerine | Same + PC Financial, Desjardins, ATB, smaller credit unions |
+| **Liabilities API (credit card data)** | Yes — dedicated product | Yes — via account data |
+| **Pricing model** | Per item (one-time) + per product (monthly) | Per request / monthly subscription — contact for quote |
+| **Developer experience** | Excellent docs, sandbox, SDKs | Good docs, Canadian-focused support |
+| **Reliability** | Very high | High |
+| **Plaid Production access** | Application required | Application required |
+| **Best for** | Broad coverage, best-in-class credit card data | Canadian-specific banks Plaid misses |
+
+**Recommendation:** Use Plaid as primary (better Liabilities API = better credit card data). Add Flinks only as fallback for institutions Plaid doesn't cover (PC Financial, Desjardins). This avoids paying two monthly subscriptions for the same users.
+
+---
+
+### Plaid Cost Breakdown by Scale
+
+Plaid pricing is not fully public — figures below are industry estimates based on published ranges. Always negotiate a startup deal directly with your Plaid rep.
+
+| Users | Connected Items | One-Time Fees | Monthly (Transactions) | Annual Total |
+|-------|----------------|--------------|----------------------|-------------|
+| 100 | ~250 | ~$150 | ~$75 | ~$1,050 |
+| 500 | ~1,250 | ~$750 | ~$375 | ~$5,250 |
+| 1,000 | ~2,500 | ~$1,500 | ~$750 | ~$10,500 |
+| 5,000 | ~12,500 | ~$7,500 | ~$3,750 | ~$52,500 |
+
+> **Tip:** Plaid offers a **free development tier** (up to 100 Items in development mode). Use this until launch to avoid paying during MVP.
+>
+> **Tip:** Only enable **Liabilities** and **Auth** products — skip **Transactions** if your app only needs payment due dates, not full spending history. This cuts monthly cost by ~60%.
+
+#### Products needed for PayFlow (minimum viable)
+
+| Plaid Product | Purpose | Required? |
+|--------------|---------|-----------|
+| **Liabilities** | Credit card due dates, balances, minimum payments | Yes |
+| **Auth** | Verify account ownership | Yes |
+| **Transactions** | Full transaction history | No — skip for MVP |
+| **Identity** | User name/address | No |
+
+Disabling Transactions reduces per-account monthly cost significantly.
+
+---
+
+### Flinks Cost (Supplementary)
+
+Flinks does not publish pricing publicly. Typical structure:
+
+- **Setup fee:** ~$500-2,000 one-time
+- **Per-connection fee:** negotiated per volume
+- **Monthly subscription:** based on active users
+
+Contact Flinks for a startup quote. Budget ~$200-500/month for a secondary provider at 500 users.
+
+---
+
+### Notification Services
+
+| Service | Free Tier | Paid Tier | Verdict |
+|---------|-----------|-----------|---------|
+| **Firebase FCM** (push) | Unlimited | $0 | Free forever — no action needed |
+| **SendGrid** (email) | 100/day (3k/mo) | $19.95/mo for 50k | Free tier covers MVP easily |
+| **Resend** (email — alternative) | 3,000/mo | $20/mo for 50k | Better developer API than SendGrid |
+| **Twilio** (SMS — optional) | $0 (pay-as-you-go) | ~$0.0079/SMS | Skip for MVP; add only if users request |
+
+**Recommendation:** Firebase FCM + SendGrid free tier for MVP. Consider Resend as a modern SendGrid alternative with a cleaner API.
+
+---
+
+### Total Third-Party API Costs by Stage
+
+#### MVP Stage (0–100 users, Plaid development mode)
+```
+Plaid (development mode):  $0
+Firebase FCM:              $0
+SendGrid (free tier):      $0
+Flinks:                    $0 (not needed at MVP)
+─────────────────────────────
+Monthly total:             $0
 ```
 
-### Firebase (Push Notifications)
+#### Early Launch (100–500 users)
 ```
-Free Tier: Unlimited notifications
-Cost: $0 (within free tier limits)
-```
-
-### SendGrid (Email)
-```
-Free Tier: 100 emails/day = 3,000/month
-Paid: $19.95/month for 50,000 emails
-Cost: $0-$20/month
+Plaid (Auth + Liabilities only):   ~$75-375/mo
+Firebase FCM:                      $0
+SendGrid (free or $20/mo):         $0-20
+─────────────────────────────────────────
+Monthly total:                     ~$75-395
+Per user/month:                    ~$0.79-0.79
 ```
 
-### Total API Costs (Year 1, 1,000 users)
+#### Growth (500–1,000 users)
 ```
-Setup: $1,800
-Monthly: $900-$920
-Annual: ~$13,000
-Per User/Year: ~$13
+Plaid:                 ~$375-750/mo
+Flinks (if needed):    ~$200-500/mo
+Firebase FCM:          $0
+SendGrid:              $0-20/mo
+─────────────────────────────────
+Monthly total:         ~$575-1,270
+Annual:                ~$6,900-15,240
+Per user/year:         ~$7-15
 ```
 
 ---
 
-*Last Updated: January 31, 2026*
-*Version: 1.0*
+### Revenue vs. API Cost Check
+
+At **$4.99 CAD/month** premium pricing with **10% conversion** (industry average for fintech):
+
+| Users | Premium Users | Monthly Revenue | Plaid Cost | Net (after Plaid only) |
+|-------|--------------|----------------|-----------|----------------------|
+| 100 | 10 | $50 | ~$0 (dev mode) | $50 |
+| 500 | 50 | $250 | ~$200 | $50 |
+| 1,000 | 100 | $500 | ~$400 | $100 |
+| 5,000 | 500 | $2,500 | ~$1,800 | $700 |
+| 10,000 | 1,000 | $5,000 | ~$3,500 | $1,500 |
+
+**Key insight:** Plaid costs consume a large share of revenue at low user counts. Two levers to improve this:
+1. **Disable Transactions product** — only use Liabilities + Auth
+2. **Negotiate volume pricing with Plaid** — significant discounts available above 1,000 connections
+
+---
+
+*Last Updated: February 20, 2026*
+*Version: 1.1*

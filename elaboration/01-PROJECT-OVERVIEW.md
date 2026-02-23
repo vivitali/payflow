@@ -81,9 +81,11 @@ PayFlow solves the problem of missed payments and financial disorganization by:
 - **API Integration:** Plaid/Flinks for bank connectivity
 
 ### Infrastructure
-- **Hosting:** AWS or Google Cloud Platform
-- **Storage:** S3 for documents, PostgreSQL for structured data
-- **Authentication:** OAuth 2.0, JWT tokens
+- **MVP Hosting:** Railway or Render (~$15-25/month)
+- **Production Hosting:** AWS ECS + RDS + ElastiCache (Phase 3, ~$250-600/month)
+- **Storage:** Cloudflare R2 (MVP), AWS S3 (production)
+- **Cache:** Upstash Redis (MVP), AWS ElastiCache (production)
+- **Authentication:** Custom JWT (built, no vendor fees)
 - **Security:** Bank-level encryption (256-bit), PCI DSS compliance
 
 ## 💰 Business Model
@@ -127,6 +129,41 @@ PayFlow solves the problem of missed payments and financial disorganization by:
    - Payment reminders sent
    - On-time payments increased (user-reported)
    - Late fees avoided (estimated)
+
+## 💸 Total Cost of Operations
+
+### Monthly Infrastructure + API Costs by Stage
+
+| Stage | Users | Infra | Plaid | Other APIs | **Monthly Total** |
+|-------|-------|-------|-------|-----------|------------------|
+| MVP | 0–100 | $10-24 | $0 (dev mode) | $0 | **$10-24** |
+| Early Launch | 100–500 | $15-30 | $75-375 | $0-20 | **$90-425** |
+| Growth | 500–2,000 | $50-90 | $375-750 | $20-50 | **$445-890** |
+| Scale | 2,000–10,000 | $250-600 | $1,500-3,500 | $50-100 | **$1,800-4,200** |
+
+Infrastructure detail: see `02-TECHNICAL-ARCHITECTURE.md` → Technology Alternatives & Cost Comparison
+API cost detail: see `03-API-INTEGRATION-GUIDE.md` → Cost Estimation & Provider Comparison
+
+### Unit Economics Target
+
+| Metric | Target |
+|--------|--------|
+| Premium price | $4.99-7.99 CAD/month |
+| Free-to-premium conversion | 10-15% |
+| Breakeven (Plaid + infra covered) | ~500 total users |
+| Profitable (covering all costs) | ~1,500–2,000 total users |
+
+### Key Cost Decisions Made
+
+| Decision | Choice | Reason |
+|----------|--------|--------|
+| **Bank connectivity** | Plaid (Liabilities + Auth only) | Skip Transactions product to cut cost ~60% |
+| **MVP hosting** | Railway or Render | $10-25/mo vs $250+/mo for AWS |
+| **Redis** | Upstash (serverless) | Near-free at low volume, no always-on cost |
+| **Authentication** | Custom JWT | Already built, no vendor fees |
+| **Push notifications** | Firebase FCM | Free at any scale |
+| **Email** | SendGrid free tier | 3k/mo free covers MVP |
+| **Storage** | Cloudflare R2 | Cheaper than S3, no egress fees |
 
 ## 🗺️ Development Roadmap
 
@@ -217,5 +254,5 @@ PayFlow solves the problem of missed payments and financial disorganization by:
 
 ---
 
-*Last Updated: January 31, 2026*
-*Version: 1.0*
+*Last Updated: February 20, 2026*
+*Version: 1.1*

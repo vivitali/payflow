@@ -1,0 +1,21 @@
+CREATE TABLE credit_cards (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    account_id UUID REFERENCES accounts(id) ON DELETE CASCADE,
+    user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+    card_name VARCHAR(255),
+    issuer VARCHAR(100),
+    current_balance DECIMAL(12, 2),
+    available_credit DECIMAL(12, 2),
+    credit_limit DECIMAL(12, 2),
+    minimum_payment DECIMAL(12, 2),
+    statement_balance DECIMAL(12, 2),
+    next_due_date DATE,
+    last_payment_date DATE,
+    last_payment_amount DECIMAL(12, 2),
+    last_statement_date DATE,
+    apr_purchase DECIMAL(5, 2),
+    apr_cash_advance DECIMAL(5, 2),
+    apr_balance_transfer DECIMAL(5, 2),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
